@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/monorepo-core",
+    "crates/monorepo-server",
+    "crates/monorepo-cli",
+]
+
+[workspace.dependencies.monorepo-server]
+path = "crates/monorepo-server"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "BSD-3-Clause"
+authors = ["live-by-unix"]
+repository = "https://github.com/live-by-unix/monorepo"
+description = "A server-authoritative, remote-first version control system"
+
+[workspace.dependencies]
+monorepo-core = { path = "crates/monorepo-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+axum = "0.8"
+clap = { version = "4", features = ["derive", "env"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+argon2 = "0.5"
+axum-server = { version = "0.7", features = ["tls-rustls"] }
+rustls-pemfile = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "2"
+tar = "0.4"
+time = { version = "0.3", features = ["formatting", "macros", "serde"] }
+dirs = "6"
+tempfile = "3"
+similar = "2"
+base64 = "0.22"

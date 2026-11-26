@@ -1,0 +1,31 @@
+[package]
+name = "monorepo-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "monorepo"
+path = "src/main.rs"
+
+[dependencies]
+monorepo-core.workspace = true
+monorepo-server = { path = "../monorepo-server" }
+similar.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+clap.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+time.workspace = true
+dirs.workspace = true
+tempfile.workspace = true
+base64.workspace = true
+tar.workspace = true
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }

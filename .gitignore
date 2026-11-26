@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+*.mrd.tmp
+monorepo-data/
+.env
+.DS_Store
