@@ -359,7 +359,11 @@ async fn full_lifecycle_auto_repo() {
     );
 
     // Commit detail includes the diff.
-    let readme = page.items.iter().find(|c| c.message == "readme").expect("readme commit");
+    let readme = page
+        .items
+        .iter()
+        .find(|c| c.message == "readme")
+        .expect("readme commit");
     let (st, detail) = s
         .j::<CommitDetail>(
             reqwest::Method::GET,
